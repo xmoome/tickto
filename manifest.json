@@ -1,0 +1,18 @@
+{
+  "name": "TickTo — Трекер активности",
+  "short_name": "TickTo",
+  "description": "Минималистичный трекер сроков активности SIM-карт, счетов и подписок",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
