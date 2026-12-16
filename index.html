@@ -19,21 +19,29 @@
     }
 
     .container {
-      max-width: 520px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 20px 16px;
+      padding: 24px 20px;
+    }
+
+    /* Верхняя сводка */
+    .summary-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
     }
 
     .summary-header {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 14px;
     }
 
     .clock-badge {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #FEF7E0;
       color: #D98200;
@@ -65,11 +73,37 @@
       color: #C5221F;
     }
 
+    .desktop-add-btn {
+      display: none;
+      background: #0B57D0;
+      color: #FFFFFF;
+      border: none;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 87, 208, 0.25);
+    }
+
+    .desktop-add-btn:hover { background: #0842A0; }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
     .reset-all-btn {
       background: #FFFFFF;
       border: 1px solid #DADCE0;
       color: #1F1F1F;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
@@ -77,16 +111,15 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      margin-bottom: 14px;
     }
 
+    .reset-all-btn:hover { background: #F8F9FA; }
     .reset-all-btn:active { background: #F1F3F4; }
 
     .chips-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
     }
 
     .chip {
@@ -104,18 +137,24 @@
     .chip-soon { background: #FEF7E0; color: #B06000; }
     .chip-expired { background: #FCE8E6; color: #C5221F; }
 
+    /* Сетка карточек: 1 колонка на телефоне, 2 колонки на ПК */
     .cards-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
     .card {
       background: #FFFFFF;
       border: 1px solid #E8EAED;
       border-radius: 22px;
-      padding: 18px;
+      padding: 20px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
     }
 
     .card.soon-border {
@@ -206,7 +245,8 @@
       cursor: pointer;
     }
 
-    .btn-reset:active { background: #E0E3E7; }
+    .btn-reset:hover { background: #E8EAED; }
+    .btn-reset:active { background: #DCDFE3; }
 
     .btn-del {
       background: transparent;
@@ -221,7 +261,7 @@
       cursor: pointer;
     }
 
-    .btn-del:active { background: #F1F3F4; }
+    .btn-del:hover { background: #F1F3F4; color: #C5221F; }
 
     .card-meta {
       font-size: 12px;
@@ -257,15 +297,17 @@
     .progress-bar.bar-warn { background: #F29900; }
     .progress-bar.bar-red { background: #D93025; }
 
+    /* Пустое состояние */
     .empty-box {
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 96px 24px 40px;
+      padding: 100px 24px 40px;
       color: #5F6368;
     }
 
     .empty-check {
-      width: 76px;
-      height: 76px;
+      width: 80px;
+      height: 80px;
       margin: 0 auto 20px;
       display: flex;
       align-items: center;
@@ -273,18 +315,35 @@
     }
 
     .empty-title {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 600;
       color: #1F1F1F;
       margin: 0 0 8px;
     }
 
     .empty-sub {
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.5;
-      margin: 0;
+      margin: 0 0 24px;
     }
 
+    .empty-cta {
+      background: #0B57D0;
+      color: #FFFFFF;
+      border: none;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(11, 87, 208, 0.28);
+    }
+
+    /* Плавающая кнопка для телефона */
     .fab {
       position: fixed;
       bottom: 24px;
@@ -305,12 +364,11 @@
       z-index: 20;
     }
 
-    .fab:active { transform: scale(0.98); }
-
+    /* Модальное окно: шторка снизу на телефоне, окно по центру на ПК */
     .scrim {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.42);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -322,12 +380,13 @@
     .sheet {
       background: #FFFFFF;
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
       border-radius: 28px 28px 0 0;
-      padding: 24px 20px 32px;
+      padding: 24px 24px 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
     }
 
-    .sheet h2 { margin: 0 0 16px; font-size: 20px; font-weight: 600; }
+    .sheet h2 { margin: 0 0 18px; font-size: 20px; font-weight: 600; }
 
     .fld { margin-bottom: 14px; }
     .fld label { display: block; font-size: 13px; font-weight: 500; color: #5F6368; margin-bottom: 6px; }
@@ -340,9 +399,26 @@
       font-family: inherit;
     }
 
-    .sheet-btns { display: flex; gap: 10px; margin-top: 20px; }
+    .fld input:focus {
+      outline: none;
+      border-color: #0B57D0;
+      border-width: 2px;
+      padding: 12px 13px;
+    }
+
+    .sheet-btns { display: flex; gap: 10px; margin-top: 22px; }
     .b-cancel { flex: 1; background: #F1F3F4; color: #1F1F1F; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
     .b-save { flex: 1; background: #0B57D0; color: #FFFFFF; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
+
+    /* Адаптация под компьютер (экраны шире 768px) */
+    @media (min-width: 768px) {
+      .container { padding: 40px 32px; }
+      .cards-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .desktop-add-btn { display: inline-flex; }
+      .fab { display: none; }
+      .scrim { align-items: center; padding: 20px; }
+      .sheet { border-radius: 28px; padding: 28px; }
+    }
   </style>
 </head>
 <body>
@@ -383,7 +459,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'tickto_v4';
+  const STORAGE_KEY = 'tickto_v5';
   const SOON_DAYS = 14;
   const todayISO = () => new Date().toISOString().split('T')[0];
 
@@ -444,7 +520,7 @@
       listEl.innerHTML = `
         <div class="empty-box">
           <div class="empty-check">
-            <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+            <svg width="76" height="76" viewBox="0 0 72 72" fill="none">
               <defs>
                 <linearGradient id="rainbowGrad" x1="10" y1="36" x2="62" y2="24" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#00C6FF"/>
@@ -458,7 +534,8 @@
             </svg>
           </div>
           <p class="empty-title">Пока нет задач</p>
-          <p class="empty-sub">Нажмите кнопку <strong>«+ Добавить»</strong> внизу экрана, чтобы создать свой первый таймер активности.</p>
+          <p class="empty-sub">Создайте свой первый таймер активности для SIM-карт, счетов или регулярных дел.</p>
+          <button class="empty-cta" onclick="openSheet()">+ Добавить задачу</button>
         </div>
       `;
       return;
@@ -480,21 +557,26 @@
     });
 
     summaryEl.innerHTML = `
-      <div class="summary-header">
-        <div class="clock-badge ${isUrgent ? 'urgent' : ''}">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div class="summary-top-row">
+        <div class="summary-header">
+          <div class="clock-badge ${isUrgent ? 'urgent' : ''}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div>
+            <p class="summary-sub">Ближайший дедлайн • ${nearest.title}</p>
+            <p class="summary-main ${isUrgent ? 'urgent-text' : ''}">${isUrgent ? 'Срок истёк' : pluralDays(nearestDays)}</p>
+          </div>
         </div>
-        <div>
-          <p class="summary-sub">Ближайший дедлайн • ${nearest.title}</p>
-          <p class="summary-main ${isUrgent ? 'urgent-text' : ''}">${isUrgent ? 'Срок истёк' : pluralDays(nearestDays)}</p>
-        </div>
+        <button class="desktop-add-btn" onclick="openSheet()">+ Добавить задачу</button>
       </div>
-      <button class="reset-all-btn" onclick="resetAll()">↻ Сбросить все</button>
-      <div class="chips-row">
-        <span class="chip chip-total">Всего: ${items.length}</span>
-        <span class="chip chip-active">Активны: ${activeCount}</span>
-        ${soonCount > 0 ? `<span class="chip chip-soon">Скоро: ${soonCount}</span>` : ''}
-        ${expiredCount > 0 ? `<span class="chip chip-expired">Истекли: ${expiredCount}</span>` : ''}
+      <div class="controls-bar">
+        <button class="reset-all-btn" onclick="resetAll()">↻ Сбросить все</button>
+        <div class="chips-row">
+          <span class="chip chip-total">Всего: ${items.length}</span>
+          <span class="chip chip-active">Активны: ${activeCount}</span>
+          ${soonCount > 0 ? `<span class="chip chip-soon">Скоро: ${soonCount}</span>` : ''}
+          ${expiredCount > 0 ? `<span class="chip chip-expired">Истекли: ${expiredCount}</span>` : ''}
+        </div>
       </div>
     `;
 
