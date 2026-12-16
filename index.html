@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>TickTo</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -24,7 +24,6 @@
       padding: 24px 20px;
     }
 
-    /* Верхняя сводка */
     .summary-top-row {
       display: flex;
       align-items: center;
@@ -137,7 +136,6 @@
     .chip-soon { background: #FEF7E0; color: #B06000; }
     .chip-expired { background: #FCE8E6; color: #C5221F; }
 
-    /* Сетка карточек: 1 колонка на телефоне, 2 колонки на ПК */
     .cards-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -151,10 +149,6 @@
       padding: 20px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       transition: box-shadow 0.2s ease, transform 0.15s ease;
-    }
-
-    .card:hover {
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
     }
 
     .card.soon-border {
@@ -245,7 +239,6 @@
       cursor: pointer;
     }
 
-    .btn-reset:hover { background: #E8EAED; }
     .btn-reset:active { background: #DCDFE3; }
 
     .btn-del {
@@ -297,7 +290,6 @@
     .progress-bar.bar-warn { background: #F29900; }
     .progress-bar.bar-red { background: #D93025; }
 
-    /* Пустое состояние */
     .empty-box {
       grid-column: 1 / -1;
       text-align: center;
@@ -343,7 +335,6 @@
       box-shadow: 0 4px 12px rgba(11, 87, 208, 0.28);
     }
 
-    /* Плавающая кнопка для телефона */
     .fab {
       position: fixed;
       bottom: 24px;
@@ -364,7 +355,6 @@
       z-index: 20;
     }
 
-    /* Модальное окно: шторка снизу на телефоне, окно по центру на ПК */
     .scrim {
       position: fixed;
       inset: 0;
@@ -406,11 +396,39 @@
       padding: 12px 13px;
     }
 
+    .fld input.err-input {
+      border-color: #D93025;
+      background: #FFF8F7;
+    }
+
     .sheet-btns { display: flex; gap: 10px; margin-top: 22px; }
     .b-cancel { flex: 1; background: #F1F3F4; color: #1F1F1F; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
     .b-save { flex: 1; background: #0B57D0; color: #FFFFFF; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .b-danger { flex: 1; background: #D93025; color: #FFFFFF; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
 
-    /* Адаптация под компьютер (экраны шире 768px) */
+    /* Внутренний диалог подтверждения (вместо системного confirm) */
+    .dialog-scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .dialog-scrim.open { display: flex; }
+    .dialog-box {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    }
+    .dialog-title { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+    .dialog-text { font-size: 14px; color: #5F6368; line-height: 1.5; margin: 0 0 20px; }
+
     @media (min-width: 768px) {
       .container { padding: 40px 32px; }
       .cards-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -432,12 +450,13 @@
   <span style="font-size: 20px; line-height: 1;">+</span> Добавить
 </button>
 
+<!-- Окно создания задачи -->
 <div class="scrim" id="modalScrim" onclick="if(event.target===this)closeSheet()">
   <div class="sheet">
     <h2>Новая задача</h2>
     <div class="fld">
       <label>Название</label>
-      <input type="text" id="inpTitle" placeholder="Например: SIM-карта или Карта банка">
+      <input type="text" id="inpTitle" placeholder="Например: Основная SIM-карта" oninput="this.classList.remove('err-input')">
     </div>
     <div class="fld">
       <label>Что нужно сделать</label>
@@ -458,17 +477,50 @@
   </div>
 </div>
 
+<!-- Собственное окно подтверждения без адреса сайта -->
+<div class="dialog-scrim" id="confirmDialog" onclick="if(event.target===this)closeConfirm()">
+  <div class="dialog-box">
+    <h3 class="dialog-title" id="confirmTitle">Подтверждение</h3>
+    <p class="dialog-text" id="confirmText"></p>
+    <div class="sheet-btns" style="margin-top: 0;">
+      <button class="b-cancel" onclick="closeConfirm()">Отмена</button>
+      <button class="b-save" id="confirmOkBtn">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
 <script>
   const STORAGE_KEY = 'tickto_v5';
   const SOON_DAYS = 14;
   const todayISO = () => new Date().toISOString().split('T')[0];
 
   let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  let pendingAction = null;
 
   function saveAll() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     render();
   }
+
+  function showConfirm(title, text, btnText, isDanger, onConfirm) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmText').textContent = text;
+    const okBtn = document.getElementById('confirmOkBtn');
+    okBtn.textContent = btnText;
+    okBtn.className = isDanger ? 'b-danger' : 'b-save';
+    pendingAction = onConfirm;
+    document.getElementById('confirmDialog').classList.add('open');
+  }
+
+  function closeConfirm() {
+    document.getElementById('confirmDialog').classList.remove('open');
+    pendingAction = null;
+  }
+
+  document.getElementById('confirmOkBtn').onclick = () => {
+    if (pendingAction) pendingAction();
+    closeConfirm();
+  };
 
   function getDaysLeft(item) {
     const now = new Date();
@@ -506,7 +558,7 @@
     if (text.includes('банк') || text.includes('bank') || text.includes('freedom') || text.includes('счёт') || text.includes('счет')) return icons[1];
     if (text.includes('карт') || text.includes('card') || text.includes('bybit') || text.includes('visa')) return icons[2];
     if (text.includes('смс') || text.includes('sms') || text.includes('парол') || text.includes('доступ')) return icons[3];
-    if (text.includes('подпис') || text.includes('оплат') || text.includes('деньг')) return icons[4];
+    if (text.includes('подпис') || text.includes('оплат') || text.includes('деньг') || text.includes('хранилищ')) return icons[4];
 
     return icons[item.id % icons.length];
   }
@@ -641,21 +693,35 @@
   }
 
   function resetAll() {
-    if (confirm('Сбросить таймеры для всех задач на сегодняшнюю дату?')) {
-      items = items.map(i => ({ ...i, lastDate: todayISO() }));
-      saveAll();
-    }
+    showConfirm(
+      'Сбросить все таймеры?',
+      'Дата последнего действия для всех задач обновится на сегодняшнюю.',
+      'Сбросить',
+      false,
+      () => {
+        items = items.map(i => ({ ...i, lastDate: todayISO() }));
+        saveAll();
+      }
+    );
   }
 
   function deleteOne(id) {
-    if (confirm('Удалить эту задачу?')) {
-      items = items.filter(i => i.id !== id);
-      saveAll();
-    }
+    showConfirm(
+      'Удалить задачу?',
+      'Эта карточка будет удалена без возможности восстановления.',
+      'Удалить',
+      true,
+      () => {
+        items = items.filter(i => i.id !== id);
+        saveAll();
+      }
+    );
   }
 
   function openSheet() {
-    document.getElementById('inpTitle').value = '';
+    const titleInput = document.getElementById('inpTitle');
+    titleInput.value = '';
+    titleInput.classList.remove('err-input');
     document.getElementById('inpNote').value = '';
     document.getElementById('inpCycle').value = '90';
     document.getElementById('inpDate').value = todayISO();
@@ -667,8 +733,13 @@
   }
 
   function saveNewItem() {
-    const title = document.getElementById('inpTitle').value.trim();
-    if (!title) return alert('Введите название задачи');
+    const titleInput = document.getElementById('inpTitle');
+    const title = titleInput.value.trim();
+    if (!title) {
+      titleInput.classList.add('err-input');
+      titleInput.focus();
+      return;
+    }
     items.push({
       id: Date.now(),
       title,
@@ -679,7 +750,7 @@
     saveAll();
     closeSheet();
   }
-  
+
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
   render();
 </script>
