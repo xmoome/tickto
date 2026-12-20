@@ -9,11 +9,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: actions/setup-java@v4
+        id: setup-java
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
       - name: Prepare Capacitor App
         run: |
           mkdir -p app_build/www
@@ -21,7 +22,7 @@ jobs:
           cp icon-512.png app_build/www/icon-512.png
           cd app_build
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "TickTo" "com.tickto.app" --web-dir=www
           npx cap add android
           npx cap sync android
@@ -35,14 +36,16 @@ jobs:
           rm -rf app_build/android/app/src/main/res/mipmap-anydpi-v26
       - name: Build and Sign Release APK
         env:
+          JAVA_HOME: ${{ steps.setup-java.outputs.path }}
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          export PATH="$JAVA_HOME/bin:$PATH"
           cd app_build/android
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease -Dorg.gradle.java.home="$JAVA_HOME"
           echo "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > release.keystore
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
           $BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
