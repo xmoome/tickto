@@ -32,6 +32,7 @@ jobs:
             cp icon-512.png "$dir/ic_launcher_round.png"
             cp icon-512.png "$dir/ic_launcher_foreground.png"
           done
+          rm -rf app_build/android/app/src/main/res/mipmap-anydpi-v26
       - name: Build and Sign Release APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -42,10 +43,10 @@ jobs:
           cd app_build/android
           chmod +x gradlew
           ./gradlew assembleRelease
-          echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+          echo "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > release.keystore
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
           $BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
-          $BUILD_TOOLS/apksigner sign --ks release.keystore --ks-pass "pass:$KEYSTORE_PASSWORD" --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASSWORD" --out TickTo-Release-Signed.apk app-aligned.apk
+          $BUILD_TOOLS/apksigner sign --ks release.keystore --ks-pass "pass:$KEYSTORE_PASSWORD" --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASSWORD" --out TickTo.apk app-aligned.apk
       - name: Upload Signed APK
         uses: actions/upload-artifact@v4
         with:
