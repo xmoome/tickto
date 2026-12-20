@@ -21,8 +21,27 @@
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 20px 20px 24px;
     }
+
+    .top-lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .lang-toggle {
+      background: #F1F3F4;
+      border: none;
+      color: #3C4043;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-toggle:active { background: #E0E3E7; }
 
     .summary-top-row {
       display: flex;
@@ -114,6 +133,20 @@
 
     .reset-all-btn:hover { background: #F8F9FA; }
     .reset-all-btn:active { background: #F1F3F4; }
+
+    .notif-btn {
+      background: #E8F0FE;
+      border: none;
+      color: #1967D2;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
 
     .chips-row {
       display: flex;
@@ -221,7 +254,8 @@
     .card-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 14px;
     }
 
@@ -241,7 +275,22 @@
 
     .btn-reset:active { background: #DCDFE3; }
 
-    .btn-del {
+    .btn-cal {
+      background: #E8F0FE;
+      color: #1967D2;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-icon {
       background: transparent;
       border: none;
       color: #5F6368;
@@ -254,7 +303,8 @@
       cursor: pointer;
     }
 
-    .btn-del:hover { background: #F1F3F4; color: #C5221F; }
+    .btn-icon:hover { background: #F1F3F4; color: #1F1F1F; }
+    .btn-icon.del:hover { color: #C5221F; }
 
     .card-meta {
       font-size: 12px;
@@ -293,7 +343,7 @@
     .empty-box {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 100px 24px 40px;
+      padding: 80px 24px 40px;
       color: #5F6368;
     }
 
@@ -380,16 +430,32 @@
 
     .fld { margin-bottom: 14px; }
     .fld label { display: block; font-size: 13px; font-weight: 500; color: #5F6368; margin-bottom: 6px; }
-    .fld input {
+    .fld input, .fld select {
       width: 100%;
       padding: 13px 14px;
       border-radius: 14px;
       border: 1px solid #DADCE0;
       font-size: 15px;
       font-family: inherit;
+      background: #FFFFFF;
+      color: #1F1F1F;
     }
 
-    .fld input:focus {
+    .cycle-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cycle-row input {
+      flex: 1;
+    }
+
+    .cycle-row select {
+      flex: 1.2;
+      cursor: pointer;
+    }
+
+    .fld input:focus, .fld select:focus {
       outline: none;
       border-color: #0B57D0;
       border-width: 2px;
@@ -406,7 +472,6 @@
     .b-save { flex: 1; background: #0B57D0; color: #FFFFFF; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
     .b-danger { flex: 1; background: #D93025; color: #FFFFFF; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
 
-    /* Внутренний диалог подтверждения (вместо системного confirm) */
     .dialog-scrim {
       position: fixed;
       inset: 0;
@@ -430,7 +495,7 @@
     .dialog-text { font-size: 14px; color: #5F6368; line-height: 1.5; margin: 0 0 20px; }
 
     @media (min-width: 768px) {
-      .container { padding: 40px 32px; }
+      .container { padding: 32px 32px 40px; }
       .cards-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
       .desktop-add-btn { display: inline-flex; }
       .fab { display: none; }
@@ -442,48 +507,54 @@
 <body>
 
 <div class="container">
+  <div class="top-lang-bar">
+    <button class="lang-toggle" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
   <div id="summarySection"></div>
   <div class="cards-list" id="cardsList"></div>
 </div>
 
-<button class="fab" onclick="openSheet()">
-  <span style="font-size: 20px; line-height: 1;">+</span> Добавить
-</button>
+<button class="fab" onclick="openSheet()" id="fabBtn">+ Добавить</button>
 
-<!-- Окно создания задачи -->
 <div class="scrim" id="modalScrim" onclick="if(event.target===this)closeSheet()">
   <div class="sheet">
-    <h2>Новая задача</h2>
+    <h2 id="sheetHeading">Новая задача</h2>
     <div class="fld">
-      <label>Название</label>
-      <input type="text" id="inpTitle" placeholder="Например: Основная SIM-карта" oninput="this.classList.remove('err-input')">
+      <label id="lblTitle">Название</label>
+      <input type="text" id="inpTitle" oninput="this.classList.remove('err-input')">
     </div>
     <div class="fld">
-      <label>Что нужно сделать</label>
-      <input type="text" id="inpNote" placeholder="Например: Отправить 1 платное SMS">
+      <label id="lblNote">Что нужно сделать</label>
+      <input type="text" id="inpNote">
     </div>
     <div class="fld">
-      <label>Срок цикла (в днях)</label>
-      <input type="number" id="inpCycle" value="90" min="1">
+      <label id="lblCycle">Срок цикла</label>
+      <div class="cycle-row">
+        <input type="number" id="inpCycle" value="90" min="1">
+        <select id="inpUnit">
+          <option value="days" id="optDays">дней</option>
+          <option value="months" id="optMonths">месяцев</option>
+          <option value="years" id="optYears">лет</option>
+        </select>
+      </div>
     </div>
     <div class="fld">
-      <label>Дата последнего действия</label>
+      <label id="lblDate">Дата последнего действия</label>
       <input type="date" id="inpDate">
     </div>
     <div class="sheet-btns">
-      <button class="b-cancel" onclick="closeSheet()">Отмена</button>
-      <button class="b-save" onclick="saveNewItem()">Сохранить</button>
+      <button class="b-cancel" id="btnCancelSheet" onclick="closeSheet()">Отмена</button>
+      <button class="b-save" id="btnSaveSheet" onclick="saveItemForm()">Сохранить</button>
     </div>
   </div>
 </div>
 
-<!-- Собственное окно подтверждения без адреса сайта -->
 <div class="dialog-scrim" id="confirmDialog" onclick="if(event.target===this)closeConfirm()">
   <div class="dialog-box">
     <h3 class="dialog-title" id="confirmTitle">Подтверждение</h3>
     <p class="dialog-text" id="confirmText"></p>
     <div class="sheet-btns" style="margin-top: 0;">
-      <button class="b-cancel" onclick="closeConfirm()">Отмена</button>
+      <button class="b-cancel" id="btnCancelDialog" onclick="closeConfirm()">Отмена</button>
       <button class="b-save" id="confirmOkBtn">Подтвердить</button>
     </div>
   </div>
@@ -491,11 +562,148 @@
 
 <script>
   const STORAGE_KEY = 'tickto_v5';
+  const LANG_KEY = 'tickto_lang';
   const SOON_DAYS = 14;
   const todayISO = () => new Date().toISOString().split('T')[0];
 
+  const I18N = {
+    ru: {
+      fabAdd: '+ Добавить',
+      addTask: '+ Добавить задачу',
+      emptyTitle: 'Пока нет задач',
+      emptySub: 'Создайте свой первый таймер активности для SIM-карт, счетов или регулярных дел.',
+      nearestSub: 'Ближайший дедлайн',
+      expiredMain: 'Срок истёк',
+      resetAll: '↻ Сбросить все',
+      enableNotif: '🔔 Включить уведомления',
+      total: 'Всего',
+      active: 'Активны',
+      soon: 'Скоро',
+      expired: 'Истекли',
+      tagActive: 'Активна',
+      tagSoon: 'Скоро',
+      tagExpired: 'Истёк',
+      defaultNote: 'Регулярное действие',
+      resetOne: '↻ Сбросить',
+      toCal: '🔔 В календарь',
+      editTitle: 'Редактировать',
+      delTitle: 'Удалить',
+      lastLabel: 'Последнее',
+      cycleLabel: 'цикл',
+      optDays: 'дней',
+      optMonths: 'месяцев',
+      optYears: 'лет',
+      remPrefix: 'Осталось',
+      dueToday: 'Срок сегодня!',
+      overduePrefix: 'Просрочено на',
+      newTask: 'Новая задача',
+      editTask: 'Редактировать задачу',
+      lblTitle: 'Название',
+      phTitle: 'Например: Основная SIM-карта',
+      lblNote: 'Что нужно сделать',
+      phNote: 'Например: Отправить 1 платное SMS',
+      lblCycle: 'Срок цикла',
+      lblDate: 'Дата последнего действия',
+      cancel: 'Отмена',
+      save: 'Сохранить',
+      resetAllTitle: 'Сбросить все таймеры?',
+      resetAllText: 'Дата последнего действия для всех задач обновится на сегодняшнюю.',
+      resetBtn: 'Сбросить',
+      delOneTitle: 'Удалить задачу?',
+      delOneText: 'Эта карточка будет удалена без возможности восстановления.',
+      delBtn: 'Удалить',
+      calReminder: 'Пора обновить активность в приложении TickTo',
+      notifWarnTitle: 'TickTo: истекает срок',
+      notifWarnBody: 'Обратите внимание:',
+      notifOnTitle: 'TickTo: уведомления включены',
+      notifOnBody: 'Мы напомним, когда до дедлайна останется 14 дней или меньше.'
+    },
+    en: {
+      fabAdd: '+ Add',
+      addTask: '+ Add task',
+      emptyTitle: 'No tasks yet',
+      emptySub: 'Create your first activity timer for SIM cards, bank accounts, or subscriptions.',
+      nearestSub: 'Next deadline',
+      expiredMain: 'Expired',
+      resetAll: '↻ Reset all',
+      enableNotif: '🔔 Enable alerts',
+      total: 'Total',
+      active: 'Active',
+      soon: 'Soon',
+      expired: 'Expired',
+      tagActive: 'Active',
+      tagSoon: 'Soon',
+      tagExpired: 'Expired',
+      defaultNote: 'Regular action',
+      resetOne: '↻ Reset',
+      toCal: '🔔 Calendar',
+      editTitle: 'Edit',
+      delTitle: 'Delete',
+      lastLabel: 'Last',
+      cycleLabel: 'cycle',
+      optDays: 'days',
+      optMonths: 'months',
+      optYears: 'years',
+      remPrefix: 'Left:',
+      dueToday: 'Due today!',
+      overduePrefix: 'Overdue by',
+      newTask: 'New task',
+      editTask: 'Edit task',
+      lblTitle: 'Title',
+      phTitle: 'e.g. Secondary SIM card',
+      lblNote: 'Action required',
+      phNote: 'e.g. Send 1 paid SMS',
+      lblCycle: 'Cycle length',
+      lblDate: 'Last action date',
+      cancel: 'Cancel',
+      save: 'Save',
+      resetAllTitle: 'Reset all timers?',
+      resetAllText: 'Last action date for all tasks will be updated to today.',
+      resetBtn: 'Reset',
+      delOneTitle: 'Delete task?',
+      delOneText: 'This card will be permanently deleted.',
+      delBtn: 'Delete',
+      calReminder: 'Time to renew activity in TickTo',
+      notifWarnTitle: 'TickTo: deadline approaching',
+      notifWarnBody: 'Check:',
+      notifOnTitle: 'TickTo: alerts enabled',
+      notifOnBody: 'We will remind you when 14 days or less remain.'
+    }
+  };
+
+  let lang = localStorage.getItem(LANG_KEY) || ((navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en');
   let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  let editingId = null;
   let pendingAction = null;
+
+  function t(key) {
+    return I18N[lang][key] || key;
+  }
+
+  function toggleLang() {
+    lang = lang === 'ru' ? 'en' : 'ru';
+    localStorage.setItem(LANG_KEY, lang);
+    applyStaticTexts();
+    render();
+  }
+
+  function applyStaticTexts() {
+    document.documentElement.lang = lang;
+    document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU';
+    document.getElementById('fabBtn').textContent = t('fabAdd');
+    document.getElementById('lblTitle').textContent = t('lblTitle');
+    document.getElementById('inpTitle').placeholder = t('phTitle');
+    document.getElementById('lblNote').textContent = t('lblNote');
+    document.getElementById('inpNote').placeholder = t('phNote');
+    document.getElementById('lblCycle').textContent = t('lblCycle');
+    document.getElementById('optDays').textContent = t('optDays');
+    document.getElementById('optMonths').textContent = t('optMonths');
+    document.getElementById('optYears').textContent = t('optYears');
+    document.getElementById('lblDate').textContent = t('lblDate');
+    document.getElementById('btnCancelSheet').textContent = t('cancel');
+    document.getElementById('btnSaveSheet').textContent = t('save');
+    document.getElementById('btnCancelDialog').textContent = t('cancel');
+  }
 
   function saveAll() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -522,25 +730,124 @@
     closeConfirm();
   };
 
+  function getDueDateObj(item) {
+    const last = new Date(item.lastDate + 'T00:00:00');
+    const unit = item.unit || 'days';
+    if (unit === 'months') {
+      const targetMonth = last.getMonth() + item.cycle;
+      const d = new Date(last.getFullYear(), targetMonth, last.getDate());
+      if (d.getMonth() !== ((targetMonth % 12) + 12) % 12) {
+        d.setDate(0);
+      }
+      return d;
+    }
+    if (unit === 'years') {
+      const targetYear = last.getFullYear() + item.cycle;
+      const d = new Date(targetYear, last.getMonth(), last.getDate());
+      if (d.getMonth() !== last.getMonth()) {
+        d.setDate(0);
+      }
+      return d;
+    }
+    return new Date(last.getTime() + item.cycle * 86400000);
+  }
+
+  function getTotalCycleDays(item) {
+    const last = new Date(item.lastDate + 'T00:00:00');
+    const due = getDueDateObj(item);
+    return Math.max(1, Math.round((due - last) / 86400000));
+  }
+
   function getDaysLeft(item) {
     const now = new Date();
     now.setHours(0, 0, 0, 0);
-    const last = new Date(item.lastDate + 'T00:00:00');
-    const due = new Date(last.getTime() + item.cycle * 86400000);
-    return Math.round((due - now) / 86400000);
+    return Math.round((getDueDateObj(item) - now) / 86400000);
   }
 
-  function pluralDays(n) {
+  function buildCalendarLink(item) {
+    const due = getDueDateObj(item);
+    const pad = (n) => String(n).padStart(2, '0');
+    const ymd = `${due.getFullYear()}${pad(due.getMonth() + 1)}${pad(due.getDate())}`;
+    const nextDay = new Date(due.getTime() + 86400000);
+    const ymdEnd = `${nextDay.getFullYear()}${pad(nextDay.getMonth() + 1)}${pad(nextDay.getDate())}`;
+    const title = encodeURIComponent(`TickTo: ${item.title}`);
+    const details = encodeURIComponent(item.note || t('calReminder'));
+    return `https://google.com{title}&dates=${ymd}/${ymdEnd}&details=${details}`;
+  }
+
+  async function enableNotifications() {
+    if (!('Notification' in window)) return;
+    const perm = await Notification.requestPermission();
+    if (perm === 'granted') {
+      checkAndNotify(true);
+      render();
+    }
+  }
+
+  function checkAndNotify(isTest = false) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const urgent = items.filter(it => getDaysLeft(it) <= SOON_DAYS);
+    if (urgent.length > 0) {
+      const names = urgent.map(u => u.title).join(', ');
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.ready.then(reg => {
+          reg.showNotification(t('notifWarnTitle'), { body: `${t('notifWarnBody')} ${names}`, icon: 'icon-192.png' });
+        });
+      } else {
+        new Notification(t('notifWarnTitle'), { body: `${t('notifWarnBody')} ${names}` });
+      }
+    } else if (isTest) {
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.ready.then(reg => {
+          reg.showNotification(t('notifOnTitle'), { body: t('notifOnBody'), icon: 'icon-192.png' });
+        });
+      } else {
+        new Notification(t('notifOnTitle'), { body: t('notifOnBody') });
+      }
+    }
+  }
+
+  function pluralUnit(n, unit) {
     const abs = Math.abs(n);
-    if (abs % 10 === 1 && abs % 100 !== 11) return `${n} день`;
-    if ([2, 3, 4].includes(abs % 10) && ![12, 13, 14].includes(abs % 100)) return `${n} дня`;
+    if (lang === 'en') {
+      const mapEn = {
+        days: abs === 1 ? 'day' : 'days',
+        months: abs === 1 ? 'month' : 'months',
+        years: abs === 1 ? 'year' : 'years'
+      };
+      return `${n} ${mapEn[unit] || mapEn.days}`;
+    }
+    const mod10 = abs % 10;
+    const mod100 = abs % 100;
+    const isOne = mod10 === 1 && mod100 !== 11;
+    const isFew = [2, 3, 4].includes(mod10) && ![12, 13, 14].includes(mod100);
+    if (unit === 'months') {
+      if (isOne) return `${n} месяц`;
+      if (isFew) return `${n} месяца`;
+      return `${n} месяцев`;
+    }
+    if (unit === 'years') {
+      if (isOne) return `${n} год`;
+      if (isFew) return `${n} года`;
+      return `${n} лет`;
+    }
+    if (isOne) return `${n} день`;
+    if (isFew) return `${n} дня`;
     return `${n} дней`;
   }
 
-  function formatDateLongRu(iso) {
-    const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  function pluralDays(n) {
+    return pluralUnit(n, 'days');
+  }
+
+  function formatDateLong(iso) {
     const [y, m, d] = iso.split('-');
-    return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]} ${y} г.`;
+    if (lang === 'en') {
+      const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return `${monthsEn[parseInt(m, 10) - 1]} ${parseInt(d, 10)}, ${y}`;
+    }
+    const monthsRu = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    return `${parseInt(d, 10)} ${monthsRu[parseInt(m, 10) - 1]} ${y} г.`;
   }
 
   function getAutoIcon(item) {
@@ -554,11 +861,11 @@
       { cls: 'ic-pink', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>' }
     ];
 
-    if (text.includes('sim') || text.includes('сим') || text.includes('activ') || text.includes('телефон')) return icons[0];
-    if (text.includes('банк') || text.includes('bank') || text.includes('freedom') || text.includes('счёт') || text.includes('счет')) return icons[1];
-    if (text.includes('карт') || text.includes('card') || text.includes('bybit') || text.includes('visa')) return icons[2];
-    if (text.includes('смс') || text.includes('sms') || text.includes('парол') || text.includes('доступ')) return icons[3];
-    if (text.includes('подпис') || text.includes('оплат') || text.includes('деньг') || text.includes('хранилищ')) return icons[4];
+    if (text.includes('sim') || text.includes('сим') || text.includes('activ') || text.includes('phone') || text.includes('телефон')) return icons[0];
+    if (text.includes('банк') || text.includes('bank') || text.includes('account') || text.includes('счёт') || text.includes('счет')) return icons[1];
+    if (text.includes('карт') || text.includes('card') || text.includes('visa') || text.includes('mastercard')) return icons[2];
+    if (text.includes('смс') || text.includes('sms') || text.includes('парол') || text.includes('security')) return icons[3];
+    if (text.includes('подпис') || text.includes('оплат') || text.includes('sub') || text.includes('cloud') || text.includes('хранилищ')) return icons[4];
 
     return icons[item.id % icons.length];
   }
@@ -585,9 +892,9 @@
               <path d="M16 37L30 51L57 21" stroke="url(#rainbowGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <p class="empty-title">Пока нет задач</p>
-          <p class="empty-sub">Создайте свой первый таймер активности для SIM-карт, счетов или регулярных дел.</p>
-          <button class="empty-cta" onclick="openSheet()">+ Добавить задачу</button>
+          <p class="empty-title">${t('emptyTitle')}</p>
+          <p class="empty-sub">${t('emptySub')}</p>
+          <button class="empty-cta" onclick="openSheet()">${t('addTask')}</button>
         </div>
       `;
       return;
@@ -608,6 +915,8 @@
       else activeCount++;
     });
 
+    const showNotifBtn = ('Notification' in window) && Notification.permission === 'default';
+
     summaryEl.innerHTML = `
       <div class="summary-top-row">
         <div class="summary-header">
@@ -615,45 +924,48 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           </div>
           <div>
-            <p class="summary-sub">Ближайший дедлайн • ${nearest.title}</p>
-            <p class="summary-main ${isUrgent ? 'urgent-text' : ''}">${isUrgent ? 'Срок истёк' : pluralDays(nearestDays)}</p>
+            <p class="summary-sub">${t('nearestSub')} • ${nearest.title}</p>
+            <p class="summary-main ${isUrgent ? 'urgent-text' : ''}">${isUrgent ? t('expiredMain') : pluralDays(nearestDays)}</p>
           </div>
         </div>
-        <button class="desktop-add-btn" onclick="openSheet()">+ Добавить задачу</button>
+        <button class="desktop-add-btn" onclick="openSheet()">${t('addTask')}</button>
       </div>
       <div class="controls-bar">
-        <button class="reset-all-btn" onclick="resetAll()">↻ Сбросить все</button>
+        <button class="reset-all-btn" onclick="resetAll()">${t('resetAll')}</button>
+        ${showNotifBtn ? `<button class="notif-btn" onclick="enableNotifications()">${t('enableNotif')}</button>` : ''}
         <div class="chips-row">
-          <span class="chip chip-total">Всего: ${items.length}</span>
-          <span class="chip chip-active">Активны: ${activeCount}</span>
-          ${soonCount > 0 ? `<span class="chip chip-soon">Скоро: ${soonCount}</span>` : ''}
-          ${expiredCount > 0 ? `<span class="chip chip-expired">Истекли: ${expiredCount}</span>` : ''}
+          <span class="chip chip-total">${t('total')}: ${items.length}</span>
+          <span class="chip chip-active">${t('active')}: ${activeCount}</span>
+          ${soonCount > 0 ? `<span class="chip chip-soon">${t('soon')}: ${soonCount}</span>` : ''}
+          ${expiredCount > 0 ? `<span class="chip chip-expired">${t('expired')}: ${expiredCount}</span>` : ''}
         </div>
       </div>
     `;
 
     listEl.innerHTML = sorted.map(it => {
       const left = getDaysLeft(it);
-      const pct = Math.max(0, Math.min(100, (left / it.cycle) * 100));
+      const totalDays = getTotalCycleDays(it);
+      const pct = Math.max(0, Math.min(100, (left / totalDays) * 100));
       const icon = getAutoIcon(it);
+      const unit = it.unit || 'days';
 
       let tagCls = 'tag-active';
-      let tagText = 'Активна';
+      let tagText = t('tagActive');
       let cardExtra = '';
       let remExtra = '';
       let barExtra = '';
-      let remText = `Осталось ${pluralDays(left)}`;
+      let remText = `${t('remPrefix')} ${pluralDays(left)}`;
 
       if (left <= 0) {
         tagCls = 'tag-expired';
-        tagText = 'Истёк';
+        tagText = t('tagExpired');
         cardExtra = 'expired-border';
         remExtra = 'red-text';
         barExtra = 'bar-red';
-        remText = left === 0 ? 'Срок сегодня!' : `Просрочено на ${pluralDays(Math.abs(left))}`;
+        remText = left === 0 ? t('dueToday') : `${t('overduePrefix')} ${pluralDays(Math.abs(left))}`;
       } else if (left <= SOON_DAYS) {
         tagCls = 'tag-soon';
-        tagText = 'Скоро';
+        tagText = t('tagSoon');
         cardExtra = 'soon-border';
         remExtra = 'warn-text';
         barExtra = 'bar-warn';
@@ -668,14 +980,18 @@
                 <h3 class="card-title">${it.title}</h3>
                 <span class="status-tag ${tagCls}">${tagText}</span>
               </div>
-              <p class="card-note">${it.note || 'Регулярное действие'}</p>
+              <p class="card-note">${it.note || t('defaultNote')}</p>
               <div class="card-actions">
-                <button class="btn-reset" onclick="resetOne(${it.id})">↻ Сбросить</button>
-                <button class="btn-del" onclick="deleteOne(${it.id})" title="Удалить">
+                <button class="btn-reset" onclick="resetOne(${it.id})">${t('resetOne')}</button>
+                <a class="btn-cal" href="${buildCalendarLink(it)}">${t('toCal')}</a>
+                <button class="btn-icon" onclick="openEdit(${it.id})" title="${t('editTitle')}">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                </button>
+                <button class="btn-icon del" onclick="deleteOne(${it.id})" title="${t('delTitle')}">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
                 </button>
               </div>
-              <p class="card-meta">Последнее: ${formatDateLongRu(it.lastDate)} • цикл ${it.cycle} дней</p>
+              <p class="card-meta">${t('lastLabel')}: ${formatDateLong(it.lastDate)} • ${t('cycleLabel')} ${pluralUnit(it.cycle, unit)}</p>
               <p class="card-rem ${remExtra}">${remText}</p>
               <div class="progress-bg">
                 <div class="progress-bar ${barExtra}" style="width: ${left <= 0 ? 100 : pct}%;"></div>
@@ -694,9 +1010,9 @@
 
   function resetAll() {
     showConfirm(
-      'Сбросить все таймеры?',
-      'Дата последнего действия для всех задач обновится на сегодняшнюю.',
-      'Сбросить',
+      t('resetAllTitle'),
+      t('resetAllText'),
+      t('resetBtn'),
       false,
       () => {
         items = items.map(i => ({ ...i, lastDate: todayISO() }));
@@ -707,9 +1023,9 @@
 
   function deleteOne(id) {
     showConfirm(
-      'Удалить задачу?',
-      'Эта карточка будет удалена без возможности восстановления.',
-      'Удалить',
+      t('delOneTitle'),
+      t('delOneText'),
+      t('delBtn'),
       true,
       () => {
         items = items.filter(i => i.id !== id);
@@ -719,20 +1035,39 @@
   }
 
   function openSheet() {
+    editingId = null;
+    document.getElementById('sheetHeading').textContent = t('newTask');
     const titleInput = document.getElementById('inpTitle');
     titleInput.value = '';
     titleInput.classList.remove('err-input');
     document.getElementById('inpNote').value = '';
     document.getElementById('inpCycle').value = '90';
+    document.getElementById('inpUnit').value = 'days';
     document.getElementById('inpDate').value = todayISO();
+    document.getElementById('modalScrim').classList.add('open');
+  }
+
+  function openEdit(id) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+    editingId = id;
+    document.getElementById('sheetHeading').textContent = t('editTask');
+    const titleInput = document.getElementById('inpTitle');
+    titleInput.value = item.title;
+    titleInput.classList.remove('err-input');
+    document.getElementById('inpNote').value = item.note || '';
+    document.getElementById('inpCycle').value = item.cycle;
+    document.getElementById('inpUnit').value = item.unit || 'days';
+    document.getElementById('inpDate').value = item.lastDate;
     document.getElementById('modalScrim').classList.add('open');
   }
 
   function closeSheet() {
     document.getElementById('modalScrim').classList.remove('open');
+    editingId = null;
   }
 
-  function saveNewItem() {
+  function saveItemForm() {
     const titleInput = document.getElementById('inpTitle');
     const title = titleInput.value.trim();
     if (!title) {
@@ -740,18 +1075,26 @@
       titleInput.focus();
       return;
     }
-    items.push({
-      id: Date.now(),
-      title,
-      note: document.getElementById('inpNote').value.trim(),
-      cycle: parseInt(document.getElementById('inpCycle').value, 10) || 90,
-      lastDate: document.getElementById('inpDate').value || todayISO()
-    });
+    const note = document.getElementById('inpNote').value.trim();
+    const cycle = Math.max(1, parseInt(document.getElementById('inpCycle').value, 10) || 1);
+    const unit = document.getElementById('inpUnit').value || 'days';
+    const lastDate = document.getElementById('inpDate').value || todayISO();
+
+    if (editingId !== null) {
+      items = items.map(i => i.id === editingId ? { ...i, title, note, cycle, unit, lastDate } : i);
+    } else {
+      items.push({ id: Date.now(), title, note, cycle, unit, lastDate });
+    }
     saveAll();
     closeSheet();
   }
 
-  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
+  applyStaticTexts();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').then(() => checkAndNotify(false)).catch(() => {});
+  } else {
+    checkAndNotify(false);
+  }
   render();
 </script>
 </body>
