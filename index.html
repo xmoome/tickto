@@ -12,84 +12,114 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      background: #FFFFFF;
+      background: #F8F9FA;
       color: #1F1F1F;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      padding-bottom: 100px;
+      padding-bottom: 104px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 20px 20px 24px;
+      padding: 16px 16px 24px;
     }
 
-    .top-lang-bar {
+    /* Верхняя панель бренда и языка */
+    .brand-bar {
       display: flex;
-      justify-content: flex-end;
-      margin-bottom: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1F1F1F;
+      letter-spacing: -0.3px;
     }
 
     .lang-toggle {
-      background: #F1F3F4;
-      border: none;
+      background: #FFFFFF;
+      border: 1px solid #E0E3E7;
       color: #3C4043;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .lang-toggle:active { background: #E0E3E7; }
+    .lang-toggle:active { background: #F1F3F4; }
+
+    /* Карточка сводки */
+    .summary-card {
+      background: #FFFFFF;
+      border: 1px solid #E8EAED;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
 
     .summary-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .summary-header {
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+      flex: 1;
     }
 
     .clock-badge {
       width: 48px;
       height: 48px;
-      border-radius: 50%;
-      background: #FEF7E0;
-      color: #D98200;
+      border-radius: 16px;
+      background: #E8F0FE;
+      color: #1967D2;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .clock-badge.urgent {
-      background: #FCE8E6;
-      color: #C5221F;
+    .clock-badge.soon { background: #FEF7E0; color: #D98200; }
+    .clock-badge.urgent { background: #FCE8E6; color: #C5221F; }
+
+    .summary-text-wrap {
+      min-width: 0;
+      flex: 1;
     }
 
     .summary-sub {
       font-size: 13px;
       color: #5F6368;
       margin: 0 0 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .summary-main {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       margin: 0;
       letter-spacing: -0.5px;
+      line-height: 1.15;
     }
 
-    .summary-main.urgent-text {
-      color: #C5221F;
-    }
+    .summary-main.urgent-text { color: #C5221F; }
+    .summary-main.soon-text { color: #B06000; }
 
     .desktop-add-btn {
       display: none;
@@ -104,24 +134,55 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
+      flex-shrink: 0;
       box-shadow: 0 2px 6px rgba(11, 87, 208, 0.25);
     }
 
     .desktop-add-btn:hover { background: #0842A0; }
 
+    /* Фильтры и действия */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 24px;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .chip-total { background: #F1F3F4; color: #3C4043; }
+    .chip-active { background: #E6F4EA; color: #137333; }
+    .chip-soon { background: #FEF7E0; color: #B06000; }
+    .chip-expired { background: #FCE8E6; color: #C5221F; }
+    .chip.selected { border-color: #1F1F1F; }
+
+    .top-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .reset-all-btn {
       background: #FFFFFF;
       border: 1px solid #DADCE0;
       color: #1F1F1F;
-      padding: 7px 15px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
@@ -131,14 +192,13 @@
       cursor: pointer;
     }
 
-    .reset-all-btn:hover { background: #F8F9FA; }
     .reset-all-btn:active { background: #F1F3F4; }
 
     .notif-btn {
       background: #E8F0FE;
       border: none;
       color: #1967D2;
-      padding: 7px 15px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -148,62 +208,38 @@
       cursor: pointer;
     }
 
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .chip-total { background: #F1F3F4; color: #3C4043; }
-    .chip-active { background: #E6F4EA; color: #137333; }
-    .chip-soon { background: #FEF7E0; color: #B06000; }
-    .chip-expired { background: #FCE8E6; color: #C5221F; }
-
+    /* Сетка карточек */
     .cards-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
       background: #FFFFFF;
       border: 1px solid #E8EAED;
       border-radius: 22px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      transition: box-shadow 0.2s ease, transform 0.15s ease;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .card.soon-border {
-      border-color: #FDE293;
-      background: #FFFDF7;
-    }
+    .card.soon-border { border-color: #FDE293; background: #FFFDF7; }
+    .card.expired-border { border-color: #F6AEA9; background: #FFF8F7; }
 
-    .card.expired-border {
-      border-color: #F6AEA9;
-      background: #FFF8F7;
-    }
-
-    .card-top {
+    .card-header {
       display: flex;
       align-items: flex-start;
-      gap: 14px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .item-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -217,28 +253,36 @@
     .ic-purple { background: #F3E8FD; color: #7627BB; }
     .ic-pink { background: #FCE8E6; color: #C5221F; }
 
-    .card-info { flex: 1; min-width: 0; }
+    .card-title-block {
+      flex: 1;
+      min-width: 0;
+    }
 
-    .title-row {
+    .title-line {
       display: flex;
-      align-items: center;
-      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .card-title {
-      font-size: 17px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 700;
       margin: 0;
       color: #1F1F1F;
+      line-height: 1.3;
+      word-break: break-word;
     }
 
     .status-tag {
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tag-active { background: #E6F4EA; color: #137333; }
@@ -248,54 +292,52 @@
     .card-note {
       font-size: 13px;
       color: #5F6368;
-      margin: 0 0 12px;
+      margin: 0;
+      line-height: 1.35;
+      word-break: break-word;
     }
-
+    /* Панель действий внутри карточки (строго в одну линию без переносов и наездов) */
     .card-actions {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
     }
 
     .btn-reset {
       background: #F1F3F4;
       color: #1F1F1F;
       border: none;
-      padding: 8px 14px;
+      height: 36px;
+      padding: 0 14px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .btn-reset:active { background: #DCDFE3; }
+    .btn-reset:active { background: #DCE0E5; }
 
-    .btn-cal {
-      background: #E8F0FE;
-      color: #1967D2;
-      border: none;
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      display: inline-flex;
+    .card-tools {
+      display: flex;
       align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      text-decoration: none;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     .btn-icon {
-      background: transparent;
-      border: none;
+      background: #F8F9FA;
+      border: 1px solid #E8EAED;
       color: #5F6368;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -303,19 +345,29 @@
       cursor: pointer;
     }
 
-    .btn-icon:hover { background: #F1F3F4; color: #1F1F1F; }
-    .btn-icon.del:hover { color: #C5221F; }
+    .btn-icon:active { background: #E8EAED; color: #1F1F1F; }
+    .btn-icon.cal { color: #1967D2; background: #E8F0FE; border-color: transparent; }
+    .btn-icon.del:active { color: #C5221F; background: #FCE8E6; }
 
-    .card-meta {
+    /* Блок сроков и прогресс-бар */
+    .card-footer {
+      margin-top: auto;
+    }
+
+    .dates-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
       font-size: 12px;
       color: #5F6368;
-      margin: 0 0 4px;
     }
 
     .card-rem {
       font-size: 15px;
       font-weight: 700;
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       color: #1F1F1F;
     }
 
@@ -340,33 +392,38 @@
     .progress-bar.bar-warn { background: #F29900; }
     .progress-bar.bar-red { background: #D93025; }
 
+    /* Пустой экран */
     .empty-box {
       grid-column: 1 / -1;
+      background: #FFFFFF;
+      border: 1px solid #E8EAED;
+      border-radius: 28px;
       text-align: center;
-      padding: 80px 24px 40px;
+      padding: 64px 24px;
       color: #5F6368;
     }
 
     .empty-check {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 20px;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .empty-title {
-      font-size: 22px;
-      font-weight: 600;
+      font-size: 21px;
+      font-weight: 700;
       color: #1F1F1F;
       margin: 0 0 8px;
     }
 
     .empty-sub {
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.5;
-      margin: 0 0 24px;
+      max-width: 340px;
+      margin: 0 auto 24px;
     }
 
     .empty-cta {
@@ -382,9 +439,10 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(11, 87, 208, 0.28);
+      box-shadow: 0 4px 12px rgba(11, 87, 208, 0.25);
     }
 
+    /* Плавающая кнопка для телефона */
     .fab {
       position: fixed;
       bottom: 24px;
@@ -394,7 +452,7 @@
       border: none;
       height: 54px;
       padding: 0 22px;
-      border-radius: 16px;
+      border-radius: 18px;
       font-size: 15px;
       font-weight: 600;
       display: flex;
@@ -405,10 +463,11 @@
       z-index: 20;
     }
 
+    /* Модальное окно создания/редактирования */
     .scrim {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.42);
+      background: rgba(0, 0, 0, 0.45);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -421,18 +480,48 @@
       background: #FFFFFF;
       width: 100%;
       max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
       border-radius: 28px 28px 0 0;
-      padding: 24px 24px 32px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      padding: 24px 22px 30px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
     }
 
-    .sheet h2 { margin: 0 0 18px; font-size: 20px; font-weight: 600; }
+    .sheet h2 { margin: 0 0 14px; font-size: 20px; font-weight: 700; }
+
+    /* Быстрые шаблоны */
+    .presets-wrap {
+      margin-bottom: 16px;
+    }
+    .presets-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #5F6368;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-chip {
+      background: #F1F3F4;
+      border: 1px solid #E0E3E7;
+      color: #1F1F1F;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .preset-chip:active { background: #E8F0FE; border-color: #0B57D0; color: #0B57D0; }
 
     .fld { margin-bottom: 14px; }
-    .fld label { display: block; font-size: 13px; font-weight: 500; color: #5F6368; margin-bottom: 6px; }
+    .fld label { display: block; font-size: 13px; font-weight: 600; color: #3C4043; margin-bottom: 6px; }
     .fld input, .fld select {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 14px;
       border: 1px solid #DADCE0;
       font-size: 15px;
@@ -441,25 +530,15 @@
       color: #1F1F1F;
     }
 
-    .cycle-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .cycle-row input {
-      flex: 1;
-    }
-
-    .cycle-row select {
-      flex: 1.2;
-      cursor: pointer;
-    }
+    .cycle-row { display: flex; gap: 10px; }
+    .cycle-row input { flex: 1; }
+    .cycle-row select { flex: 1.2; cursor: pointer; }
 
     .fld input:focus, .fld select:focus {
       outline: none;
       border-color: #0B57D0;
       border-width: 2px;
-      padding: 12px 13px;
+      padding: 11px 13px;
     }
 
     .fld input.err-input {
@@ -467,7 +546,7 @@
       background: #FFF8F7;
     }
 
-    .sheet-btns { display: flex; gap: 10px; margin-top: 22px; }
+    .sheet-btns { display: flex; gap: 10px; margin-top: 20px; }
     .b-cancel { flex: 1; background: #F1F3F4; color: #1F1F1F; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
     .b-save { flex: 1; background: #0B57D0; color: #FFFFFF; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
     .b-danger { flex: 1; background: #D93025; color: #FFFFFF; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
@@ -475,7 +554,7 @@
     .dialog-scrim {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.42);
+      background: rgba(0, 0, 0, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -491,23 +570,62 @@
       padding: 24px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
     }
-    .dialog-title { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+    .dialog-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
     .dialog-text { font-size: 14px; color: #5F6368; line-height: 1.5; margin: 0 0 20px; }
 
+    /* Всплывающее уведомление (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1F1F1F;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 70;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media (min-width: 768px) {
-      .container { padding: 32px 32px 40px; }
-      .cards-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .container { padding: 28px 32px 40px; }
+      .cards-list { grid-template-columns: repeat(2, 1fr); gap: 18px; }
       .desktop-add-btn { display: inline-flex; }
       .fab { display: none; }
       .scrim { align-items: center; padding: 20px; }
       .sheet { border-radius: 28px; padding: 28px; }
+      .toast { bottom: 28px; }
     }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <div class="top-lang-bar">
+  <div class="brand-bar">
+    <div class="brand-logo">
+      <svg width="24" height="24" viewBox="0 0 72 72" fill="none">
+        <defs>
+          <linearGradient id="logoGrad" x1="10" y1="36" x2="62" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00C6FF"/>
+            <stop offset="35%" stop-color="#0072FF"/>
+            <stop offset="70%" stop-color="#A855F7"/>
+            <stop offset="100%" stop-color="#FF5E62"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 37L30 51L57 21" stroke="url(#logoGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>TickTo</span>
+    </div>
     <button class="lang-toggle" id="langBtn" onclick="toggleLang()">EN</button>
   </div>
   <div id="summarySection"></div>
@@ -515,10 +633,15 @@
 </div>
 
 <button class="fab" onclick="openSheet()" id="fabBtn">+ Добавить</button>
+<div class="toast" id="toastEl"></div>
 
 <div class="scrim" id="modalScrim" onclick="if(event.target===this)closeSheet()">
   <div class="sheet">
     <h2 id="sheetHeading">Новая задача</h2>
+    <div class="presets-wrap" id="presetsWrap">
+      <span class="presets-label" id="presetsLabel">Быстрый выбор:</span>
+      <div class="presets-row" id="presetsRow"></div>
+    </div>
     <div class="fld">
       <label id="lblTitle">Название</label>
       <input type="text" id="inpTitle" oninput="this.classList.remove('err-input')">
@@ -559,7 +682,6 @@
     </div>
   </div>
 </div>
-
 <script>
   const STORAGE_KEY = 'tickto_v5';
   const LANG_KEY = 'tickto_lang';
@@ -575,8 +697,8 @@
       nearestSub: 'Ближайший дедлайн',
       expiredMain: 'Срок истёк',
       resetAll: '↻ Сбросить все',
-      enableNotif: '🔔 Включить уведомления',
-      total: 'Всего',
+      enableNotif: 'Разрешить уведомления',
+      total: 'Все',
       active: 'Активны',
       soon: 'Скоро',
       expired: 'Истекли',
@@ -585,10 +707,11 @@
       tagExpired: 'Истёк',
       defaultNote: 'Регулярное действие',
       resetOne: '↻ Сбросить',
-      toCal: '🔔 В календарь',
+      toCalTitle: 'В календарь',
       editTitle: 'Редактировать',
       delTitle: 'Удалить',
-      lastLabel: 'Последнее',
+      lastLabel: 'Старт',
+      dueLabel: 'Срок',
       cycleLabel: 'цикл',
       optDays: 'дней',
       optMonths: 'месяцев',
@@ -598,6 +721,7 @@
       overduePrefix: 'Просрочено на',
       newTask: 'Новая задача',
       editTask: 'Редактировать задачу',
+      presetsLabel: 'Быстрый шаблон:',
       lblTitle: 'Название',
       phTitle: 'Например: Основная SIM-карта',
       lblNote: 'Что нужно сделать',
@@ -612,11 +736,20 @@
       delOneTitle: 'Удалить задачу?',
       delOneText: 'Эта карточка будет удалена без возможности восстановления.',
       delBtn: 'Удалить',
+      toastReset: 'Таймер обновлён на сегодня',
+      toastResetAll: 'Все таймеры обновлены',
+      toastCal: 'Файл календаря создан',
       calReminder: 'Пора обновить активность в приложении TickTo',
-      notifWarnTitle: 'TickTo: истекает срок',
-      notifWarnBody: 'Обратите внимание:',
-      notifOnTitle: 'TickTo: уведомления включены',
-      notifOnBody: 'Мы напомним, когда до дедлайна останется 14 дней или меньше.'
+      push1DayTitle: 'TickTo: остался 1 день!',
+      push1DayBody: 'Завтра истекает срок:',
+      pushDueTitle: 'TickTo: срок сегодня!',
+      pushDueBody: 'Сегодня последний день:',
+      presets: [
+        { label: 'SIM-карта • 90 дн.', title: 'SIM-карта', note: 'Отправить 1 платное SMS или позвонить', cycle: 90, unit: 'days' },
+        { label: 'Счёт в банке • 6 мес.', title: 'Банковский счёт', note: 'Совершить любую операцию по счёту', cycle: 6, unit: 'months' },
+        { label: 'Подписка • 1 мес.', title: 'Подписка', note: 'Проверить продление сервиса', cycle: 1, unit: 'months' },
+        { label: 'Фильтр воды • 3 мес.', title: 'Фильтр для воды', note: 'Заменить сменный картридж', cycle: 3, unit: 'months' }
+      ]
     },
     en: {
       fabAdd: '+ Add',
@@ -626,8 +759,8 @@
       nearestSub: 'Next deadline',
       expiredMain: 'Expired',
       resetAll: '↻ Reset all',
-      enableNotif: '🔔 Enable alerts',
-      total: 'Total',
+      enableNotif: 'Allow reminders',
+      total: 'All',
       active: 'Active',
       soon: 'Soon',
       expired: 'Expired',
@@ -636,10 +769,11 @@
       tagExpired: 'Expired',
       defaultNote: 'Regular action',
       resetOne: '↻ Reset',
-      toCal: '🔔 Calendar',
+      toCalTitle: 'Add to calendar',
       editTitle: 'Edit',
       delTitle: 'Delete',
-      lastLabel: 'Last',
+      lastLabel: 'Start',
+      dueLabel: 'Due',
       cycleLabel: 'cycle',
       optDays: 'days',
       optMonths: 'months',
@@ -649,6 +783,7 @@
       overduePrefix: 'Overdue by',
       newTask: 'New task',
       editTask: 'Edit task',
+      presetsLabel: 'Quick templates:',
       lblTitle: 'Title',
       phTitle: 'e.g. Secondary SIM card',
       lblNote: 'Action required',
@@ -663,18 +798,99 @@
       delOneTitle: 'Delete task?',
       delOneText: 'This card will be permanently deleted.',
       delBtn: 'Delete',
+      toastReset: 'Timer reset to today',
+      toastResetAll: 'All timers reset',
+      toastCal: 'Calendar event created',
       calReminder: 'Time to renew activity in TickTo',
-      notifWarnTitle: 'TickTo: deadline approaching',
-      notifWarnBody: 'Check:',
-      notifOnTitle: 'TickTo: alerts enabled',
-      notifOnBody: 'We will remind you when 14 days or less remain.'
+      push1DayTitle: 'TickTo: 1 day left!',
+      push1DayBody: 'Expires tomorrow:',
+      pushDueTitle: 'TickTo: due today!',
+      pushDueBody: 'Last day today:',
+      presets: [
+        { label: 'SIM card • 90d', title: 'SIM Card', note: 'Send 1 paid SMS or make a call', cycle: 90, unit: 'days' },
+        { label: 'Bank account • 6m', title: 'Bank Account', note: 'Make any transaction to keep active', cycle: 6, unit: 'months' },
+        { label: 'Subscription • 1m', title: 'Subscription', note: 'Check auto-renewal status', cycle: 1, unit: 'months' },
+        { label: 'Water filter • 3m', title: 'Water Filter', note: 'Replace filter cartridge', cycle: 3, unit: 'months' }
+      ]
     }
   };
 
   let lang = localStorage.getItem(LANG_KEY) || ((navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en');
   let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  let currentFilter = 'all';
   let editingId = null;
   let pendingAction = null;
+  let nativeNotifGranted = false;
+  let toastTimer = null;
+
+  const getLocalNotifPlugin = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+
+  function showToast(msg) {
+    const el = document.getElementById('toastEl');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  async function initNativeNotifications() {
+    const LN = getLocalNotifPlugin();
+    if (!LN) return;
+    try {
+      let perm = await LN.checkPermissions();
+      if (perm.display !== 'granted') {
+        perm = await LN.requestPermissions();
+      }
+      nativeNotifGranted = (perm.display === 'granted');
+      if (nativeNotifGranted) {
+        await rescheduleAllAlarms();
+      }
+      render();
+    } catch (e) {}
+  }
+
+  async function rescheduleAllAlarms() {
+    const LN = getLocalNotifPlugin();
+    if (!LN) return;
+    try {
+      const pending = await LN.getPending();
+      if (pending && pending.notifications && pending.notifications.length > 0) {
+        await LN.cancel(pending);
+      }
+
+      const now = new Date();
+      const notifications = [];
+
+      items.forEach((it, idx) => {
+        const due = getDueDateObj(it);
+        const baseId = (idx + 1) * 100;
+
+        const oneDayBefore = new Date(due.getFullYear(), due.getMonth(), due.getDate() - 1, 9, 0, 0);
+        if (oneDayBefore > now) {
+          notifications.push({
+            id: baseId + 1,
+            title: t('push1DayTitle'),
+            body: `${t('push1DayBody')} ${it.title}${it.note ? ' — ' + it.note : ''}`,
+            schedule: { at: oneDayBefore, allowWhileIdle: true }
+          });
+        }
+
+        const onDueDay = new Date(due.getFullYear(), due.getMonth(), due.getDate(), 9, 0, 0);
+        if (onDueDay > now) {
+          notifications.push({
+            id: baseId + 2,
+            title: t('pushDueTitle'),
+            body: `${t('pushDueBody')} ${it.title}${it.note ? ' — ' + it.note : ''}`,
+            schedule: { at: onDueDay, allowWhileIdle: true }
+          });
+        }
+      });
+
+      if (notifications.length > 0) {
+        await LN.schedule({ notifications });
+      }
+    } catch (e) {}
+  }
 
   function t(key) {
     return I18N[lang][key] || key;
@@ -684,6 +900,7 @@
     lang = lang === 'ru' ? 'en' : 'ru';
     localStorage.setItem(LANG_KEY, lang);
     applyStaticTexts();
+    rescheduleAllAlarms();
     render();
   }
 
@@ -691,6 +908,7 @@
     document.documentElement.lang = lang;
     document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU';
     document.getElementById('fabBtn').textContent = t('fabAdd');
+    document.getElementById('presetsLabel').textContent = t('presetsLabel');
     document.getElementById('lblTitle').textContent = t('lblTitle');
     document.getElementById('inpTitle').placeholder = t('phTitle');
     document.getElementById('lblNote').textContent = t('lblNote');
@@ -703,10 +921,27 @@
     document.getElementById('btnCancelSheet').textContent = t('cancel');
     document.getElementById('btnSaveSheet').textContent = t('save');
     document.getElementById('btnCancelDialog').textContent = t('cancel');
+
+    const presetsRow = document.getElementById('presetsRow');
+    presetsRow.innerHTML = I18N[lang].presets.map((p, idx) =>
+      `<button type="button" class="preset-chip" onclick="applyPreset(${idx})">${p.label}</button>`
+    ).join('');
+  }
+
+  function applyPreset(idx) {
+    const p = I18N[lang].presets[idx];
+    if (!p) return;
+    const titleInput = document.getElementById('inpTitle');
+    titleInput.value = p.title;
+    titleInput.classList.remove('err-input');
+    document.getElementById('inpNote').value = p.note;
+    document.getElementById('inpCycle').value = p.cycle;
+    document.getElementById('inpUnit').value = p.unit;
   }
 
   function saveAll() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    rescheduleAllAlarms();
     render();
   }
 
@@ -736,20 +971,22 @@
     if (unit === 'months') {
       const targetMonth = last.getMonth() + item.cycle;
       const d = new Date(last.getFullYear(), targetMonth, last.getDate());
-      if (d.getMonth() !== ((targetMonth % 12) + 12) % 12) {
-        d.setDate(0);
-      }
+      if (d.getMonth() !== ((targetMonth % 12) + 12) % 12) d.setDate(0);
       return d;
     }
     if (unit === 'years') {
       const targetYear = last.getFullYear() + item.cycle;
       const d = new Date(targetYear, last.getMonth(), last.getDate());
-      if (d.getMonth() !== last.getMonth()) {
-        d.setDate(0);
-      }
+      if (d.getMonth() !== last.getMonth()) d.setDate(0);
       return d;
     }
     return new Date(last.getTime() + item.cycle * 86400000);
+  }
+
+  function getDueDateISO(item) {
+    const d = getDueDateObj(item);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
 
   function getTotalCycleDays(item) {
@@ -764,47 +1001,47 @@
     return Math.round((getDueDateObj(item) - now) / 86400000);
   }
 
-  function buildCalendarLink(item) {
+  function addToCalendar(id) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
     const due = getDueDateObj(item);
     const pad = (n) => String(n).padStart(2, '0');
     const ymd = `${due.getFullYear()}${pad(due.getMonth() + 1)}${pad(due.getDate())}`;
     const nextDay = new Date(due.getTime() + 86400000);
     const ymdEnd = `${nextDay.getFullYear()}${pad(nextDay.getMonth() + 1)}${pad(nextDay.getDate())}`;
-    const title = encodeURIComponent(`TickTo: ${item.title}`);
-    const details = encodeURIComponent(item.note || t('calReminder'));
-    return `https://google.com{title}&dates=${ymd}/${ymdEnd}&details=${details}`;
-  }
+    const summary = `TickTo: ${item.title}`;
+    const desc = item.note || t('calReminder');
 
-  async function enableNotifications() {
-    if (!('Notification' in window)) return;
-    const perm = await Notification.requestPermission();
-    if (perm === 'granted') {
-      checkAndNotify(true);
-      render();
-    }
-  }
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//TickTo//Activity Tracker//EN',
+      'BEGIN:VEVENT',
+      `UID:tickto-${item.id}-${ymd}@tickto.app`,
+      `DTSTAMP:${ymd}T090000Z`,
+      `DTSTART;VALUE=DATE:${ymd}`,
+      `DTEND;VALUE=DATE:${ymdEnd}`,
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${desc}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT15H',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${summary}`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
 
-  function checkAndNotify(isTest = false) {
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    const urgent = items.filter(it => getDaysLeft(it) <= SOON_DAYS);
-    if (urgent.length > 0) {
-      const names = urgent.map(u => u.title).join(', ');
-      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-        navigator.serviceWorker.ready.then(reg => {
-          reg.showNotification(t('notifWarnTitle'), { body: `${t('notifWarnBody')} ${names}`, icon: 'icon-192.png' });
-        });
-      } else {
-        new Notification(t('notifWarnTitle'), { body: `${t('notifWarnBody')} ${names}` });
-      }
-    } else if (isTest) {
-      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-        navigator.serviceWorker.ready.then(reg => {
-          reg.showNotification(t('notifOnTitle'), { body: t('notifOnBody'), icon: 'icon-192.png' });
-        });
-      } else {
-        new Notification(t('notifOnTitle'), { body: t('notifOnBody') });
-      }
-    }
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `TickTo-${item.id}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(t('toastCal'));
   }
 
   function pluralUnit(n, unit) {
@@ -822,14 +1059,14 @@
     const isOne = mod10 === 1 && mod100 !== 11;
     const isFew = [2, 3, 4].includes(mod10) && ![12, 13, 14].includes(mod100);
     if (unit === 'months') {
-      if (isOne) return `${n} месяц`;
-      if (isFew) return `${n} месяца`;
-      return `${n} месяцев`;
+      if (isOne) return `${n} мес.`;
+      if (isFew) return `${n} мес.`;
+      return `${n} мес.`;
     }
     if (unit === 'years') {
-      if (isOne) return `${n} год`;
-      if (isFew) return `${n} года`;
-      return `${n} лет`;
+      if (isOne) return `${n} г.`;
+      if (isFew) return `${n} г.`;
+      return `${n} л.`;
     }
     if (isOne) return `${n} день`;
     if (isFew) return `${n} дня`;
@@ -840,25 +1077,25 @@
     return pluralUnit(n, 'days');
   }
 
-  function formatDateLong(iso) {
+  function formatDateShort(iso) {
     const [y, m, d] = iso.split('-');
     if (lang === 'en') {
       const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       return `${monthsEn[parseInt(m, 10) - 1]} ${parseInt(d, 10)}, ${y}`;
     }
-    const monthsRu = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-    return `${parseInt(d, 10)} ${monthsRu[parseInt(m, 10) - 1]} ${y} г.`;
+    const monthsRu = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    return `${parseInt(d, 10)} ${monthsRu[parseInt(m, 10) - 1]} ${y}`;
   }
 
   function getAutoIcon(item) {
     const text = (item.title + ' ' + (item.note || '')).toLowerCase();
     const icons = [
-      { cls: 'ic-blue', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-8L4 8v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-9 17H7v-2h2v2zm0-4H7v-4h2v4zm4 4h-2v-4h2v4zm0-6h-2v-2h2v2zm4 6h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>' },
-      { cls: 'ic-green', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>' },
-      { cls: 'ic-yellow', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>' },
-      { cls: 'ic-purple', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>' },
-      { cls: 'ic-teal', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6H4c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 9c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>' },
-      { cls: 'ic-pink', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>' }
+      { cls: 'ic-blue', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-8L4 8v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-9 17H7v-2h2v2zm0-4H7v-4h2v4zm4 4h-2v-4h2v4zm0-6h-2v-2h2v2zm4 6h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>' },
+      { cls: 'ic-green', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>' },
+      { cls: 'ic-yellow', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>' },
+      { cls: 'ic-purple', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>' },
+      { cls: 'ic-teal', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6H4c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 9c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>' },
+      { cls: 'ic-pink', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>' }
     ];
 
     if (text.includes('sim') || text.includes('сим') || text.includes('activ') || text.includes('phone') || text.includes('телефон')) return icons[0];
@@ -870,6 +1107,11 @@
     return icons[item.id % icons.length];
   }
 
+  function setFilter(f) {
+    currentFilter = f;
+    render();
+  }
+
   function render() {
     const summaryEl = document.getElementById('summarySection');
     const listEl = document.getElementById('cardsList');
@@ -879,7 +1121,7 @@
       listEl.innerHTML = `
         <div class="empty-box">
           <div class="empty-check">
-            <svg width="76" height="76" viewBox="0 0 72 72" fill="none">
+            <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
               <defs>
                 <linearGradient id="rainbowGrad" x1="10" y1="36" x2="62" y2="24" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#00C6FF"/>
@@ -904,6 +1146,7 @@
     const nearest = sorted[0];
     const nearestDays = getDaysLeft(nearest);
     const isUrgent = nearestDays <= 0;
+    const isSoon = nearestDays > 0 && nearestDays <= SOON_DAYS;
 
     let activeCount = 0;
     let soonCount = 0;
@@ -915,39 +1158,58 @@
       else activeCount++;
     });
 
-    const showNotifBtn = ('Notification' in window) && Notification.permission === 'default';
+    if ((currentFilter === 'soon' && soonCount === 0) ||
+        (currentFilter === 'expired' && expiredCount === 0) ||
+        (currentFilter === 'active' && activeCount === 0)) {
+      currentFilter = 'all';
+    }
+
+    const filtered = sorted.filter(it => {
+      const d = getDaysLeft(it);
+      if (currentFilter === 'expired') return d <= 0;
+      if (currentFilter === 'soon') return d > 0 && d <= SOON_DAYS;
+      if (currentFilter === 'active') return d > SOON_DAYS;
+      return true;
+    });
+
+    const showAllowBtn = getLocalNotifPlugin() && !nativeNotifGranted;
 
     summaryEl.innerHTML = `
-      <div class="summary-top-row">
-        <div class="summary-header">
-          <div class="clock-badge ${isUrgent ? 'urgent' : ''}">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div class="summary-card">
+        <div class="summary-top-row">
+          <div class="summary-header">
+            <div class="clock-badge ${isUrgent ? 'urgent' : (isSoon ? 'soon' : '')}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div class="summary-text-wrap">
+              <p class="summary-sub">${t('nearestSub')} • ${nearest.title}</p>
+              <p class="summary-main ${isUrgent ? 'urgent-text' : (isSoon ? 'soon-text' : '')}">${isUrgent ? t('expiredMain') : pluralDays(nearestDays)}</p>
+            </div>
           </div>
-          <div>
-            <p class="summary-sub">${t('nearestSub')} • ${nearest.title}</p>
-            <p class="summary-main ${isUrgent ? 'urgent-text' : ''}">${isUrgent ? t('expiredMain') : pluralDays(nearestDays)}</p>
-          </div>
+          <button class="desktop-add-btn" onclick="openSheet()">${t('addTask')}</button>
         </div>
-        <button class="desktop-add-btn" onclick="openSheet()">${t('addTask')}</button>
-      </div>
-      <div class="controls-bar">
-        <button class="reset-all-btn" onclick="resetAll()">${t('resetAll')}</button>
-        ${showNotifBtn ? `<button class="notif-btn" onclick="enableNotifications()">${t('enableNotif')}</button>` : ''}
-        <div class="chips-row">
-          <span class="chip chip-total">${t('total')}: ${items.length}</span>
-          <span class="chip chip-active">${t('active')}: ${activeCount}</span>
-          ${soonCount > 0 ? `<span class="chip chip-soon">${t('soon')}: ${soonCount}</span>` : ''}
-          ${expiredCount > 0 ? `<span class="chip chip-expired">${t('expired')}: ${expiredCount}</span>` : ''}
+        <div class="controls-bar">
+          <div class="chips-row">
+            <button type="button" class="chip chip-total ${currentFilter === 'all' ? 'selected' : ''}" onclick="setFilter('all')">${t('total')}: ${items.length}</button>
+            <button type="button" class="chip chip-active ${currentFilter === 'active' ? 'selected' : ''}" onclick="setFilter('active')">${t('active')}: ${activeCount}</button>
+            ${soonCount > 0 ? `<button type="button" class="chip chip-soon ${currentFilter === 'soon' ? 'selected' : ''}" onclick="setFilter('soon')">${t('soon')}: ${soonCount}</button>` : ''}
+            ${expiredCount > 0 ? `<button type="button" class="chip chip-expired ${currentFilter === 'expired' ? 'selected' : ''}" onclick="setFilter('expired')">${t('expired')}: ${expiredCount}</button>` : ''}
+          </div>
+          <div class="top-actions-group">
+            ${showAllowBtn ? `<button class="notif-btn" onclick="initNativeNotifications()"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg> ${t('enableNotif')}</button>` : ''}
+            <button class="reset-all-btn" onclick="resetAll()">${t('resetAll')}</button>
+          </div>
         </div>
       </div>
     `;
 
-    listEl.innerHTML = sorted.map(it => {
+    listEl.innerHTML = filtered.map(it => {
       const left = getDaysLeft(it);
       const totalDays = getTotalCycleDays(it);
       const pct = Math.max(0, Math.min(100, (left / totalDays) * 100));
       const icon = getAutoIcon(it);
       const unit = it.unit || 'days';
+      const dueIso = getDueDateISO(it);
 
       let tagCls = 'tag-active';
       let tagText = t('tagActive');
@@ -973,29 +1235,40 @@
 
       return `
         <div class="card ${cardExtra}">
-          <div class="card-top">
-            <div class="item-icon ${icon.cls}">${icon.svg}</div>
-            <div class="card-info">
-              <div class="title-row">
-                <h3 class="card-title">${it.title}</h3>
-                <span class="status-tag ${tagCls}">${tagText}</span>
+          <div>
+            <div class="card-header">
+              <div class="item-icon ${icon.cls}">${icon.svg}</div>
+              <div class="card-title-block">
+                <div class="title-line">
+                  <h3 class="card-title">${it.title}</h3>
+                  <span class="status-tag ${tagCls}">${tagText}</span>
+                </div>
+                <p class="card-note">${it.note || t('defaultNote')}</p>
               </div>
-              <p class="card-note">${it.note || t('defaultNote')}</p>
-              <div class="card-actions">
-                <button class="btn-reset" onclick="resetOne(${it.id})">${t('resetOne')}</button>
-                <a class="btn-cal" href="${buildCalendarLink(it)}">${t('toCal')}</a>
+            </div>
+            <div class="card-actions">
+              <button class="btn-reset" onclick="resetOne(${it.id})">${t('resetOne')}</button>
+              <div class="card-tools">
+                <button class="btn-icon cal" onclick="addToCalendar(${it.id})" title="${t('toCalTitle')}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                </button>
                 <button class="btn-icon" onclick="openEdit(${it.id})" title="${t('editTitle')}">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
                 </button>
                 <button class="btn-icon del" onclick="deleteOne(${it.id})" title="${t('delTitle')}">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
                 </button>
               </div>
-              <p class="card-meta">${t('lastLabel')}: ${formatDateLong(it.lastDate)} • ${t('cycleLabel')} ${pluralUnit(it.cycle, unit)}</p>
-              <p class="card-rem ${remExtra}">${remText}</p>
-              <div class="progress-bg">
-                <div class="progress-bar ${barExtra}" style="width: ${left <= 0 ? 100 : pct}%;"></div>
-              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="dates-row">
+              <span>${t('lastLabel')}: ${formatDateShort(it.lastDate)} (${pluralUnit(it.cycle, unit)})</span>
+              <span>${t('dueLabel')}: ${formatDateShort(dueIso)}</span>
+            </div>
+            <p class="card-rem ${remExtra}">${remText}</p>
+            <div class="progress-bg">
+              <div class="progress-bar ${barExtra}" style="width: ${left <= 0 ? 100 : pct}%;"></div>
             </div>
           </div>
         </div>
@@ -1006,6 +1279,7 @@
   function resetOne(id) {
     items = items.map(i => i.id === id ? { ...i, lastDate: todayISO() } : i);
     saveAll();
+    showToast(t('toastReset'));
   }
 
   function resetAll() {
@@ -1017,6 +1291,7 @@
       () => {
         items = items.map(i => ({ ...i, lastDate: todayISO() }));
         saveAll();
+        showToast(t('toastResetAll'));
       }
     );
   }
@@ -1037,6 +1312,7 @@
   function openSheet() {
     editingId = null;
     document.getElementById('sheetHeading').textContent = t('newTask');
+    document.getElementById('presetsWrap').style.display = 'block';
     const titleInput = document.getElementById('inpTitle');
     titleInput.value = '';
     titleInput.classList.remove('err-input');
@@ -1052,6 +1328,7 @@
     if (!item) return;
     editingId = id;
     document.getElementById('sheetHeading').textContent = t('editTask');
+    document.getElementById('presetsWrap').style.display = 'none';
     const titleInput = document.getElementById('inpTitle');
     titleInput.value = item.title;
     titleInput.classList.remove('err-input');
@@ -1090,11 +1367,7 @@
   }
 
   applyStaticTexts();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').then(() => checkAndNotify(false)).catch(() => {});
-  } else {
-    checkAndNotify(false);
-  }
+  initNativeNotifications();
   render();
 </script>
 </body>
