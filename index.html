@@ -24,7 +24,6 @@
       padding: 16px 16px 24px;
     }
 
-    /* Верхняя панель бренда и языка */
     .brand-bar {
       display: flex;
       align-items: center;
@@ -55,7 +54,6 @@
 
     .lang-toggle:active { background: #F1F3F4; }
 
-    /* Карточка сводки */
     .summary-card {
       background: #FFFFFF;
       border: 1px solid #E8EAED;
@@ -140,7 +138,6 @@
 
     .desktop-add-btn:hover { background: #0842A0; }
 
-    /* Фильтры и действия */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -208,7 +205,6 @@
       cursor: pointer;
     }
 
-    /* Сетка карточек */
     .cards-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -296,7 +292,6 @@
       line-height: 1.35;
       word-break: break-word;
     }
-    /* Панель действий внутри карточки (строго в одну линию без переносов и наездов) */
     .card-actions {
       display: flex;
       align-items: center;
@@ -349,7 +344,6 @@
     .btn-icon.cal { color: #1967D2; background: #E8F0FE; border-color: transparent; }
     .btn-icon.del:active { color: #C5221F; background: #FCE8E6; }
 
-    /* Блок сроков и прогресс-бар */
     .card-footer {
       margin-top: auto;
     }
@@ -392,7 +386,6 @@
     .progress-bar.bar-warn { background: #F29900; }
     .progress-bar.bar-red { background: #D93025; }
 
-    /* Пустой экран */
     .empty-box {
       grid-column: 1 / -1;
       background: #FFFFFF;
@@ -442,7 +435,6 @@
       box-shadow: 0 4px 12px rgba(11, 87, 208, 0.25);
     }
 
-    /* Плавающая кнопка для телефона */
     .fab {
       position: fixed;
       bottom: 24px;
@@ -463,7 +455,6 @@
       z-index: 20;
     }
 
-    /* Модальное окно создания/редактирования */
     .scrim {
       position: fixed;
       inset: 0;
@@ -489,7 +480,6 @@
 
     .sheet h2 { margin: 0 0 14px; font-size: 20px; font-weight: 700; }
 
-    /* Быстрые шаблоны */
     .presets-wrap {
       margin-bottom: 16px;
     }
@@ -573,7 +563,6 @@
     .dialog-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
     .dialog-text { font-size: 14px; color: #5F6368; line-height: 1.5; margin: 0 0 20px; }
 
-    /* Всплывающее уведомление (Toast) */
     .toast {
       position: fixed;
       bottom: 88px;
@@ -712,7 +701,6 @@
       delTitle: 'Удалить',
       lastLabel: 'Старт',
       dueLabel: 'Срок',
-      cycleLabel: 'цикл',
       optDays: 'дней',
       optMonths: 'месяцев',
       optYears: 'лет',
@@ -738,7 +726,6 @@
       delBtn: 'Удалить',
       toastReset: 'Таймер обновлён на сегодня',
       toastResetAll: 'Все таймеры обновлены',
-      toastCal: 'Файл календаря создан',
       calReminder: 'Пора обновить активность в приложении TickTo',
       push1DayTitle: 'TickTo: остался 1 день!',
       push1DayBody: 'Завтра истекает срок:',
@@ -774,7 +761,6 @@
       delTitle: 'Delete',
       lastLabel: 'Start',
       dueLabel: 'Due',
-      cycleLabel: 'cycle',
       optDays: 'days',
       optMonths: 'months',
       optYears: 'years',
@@ -800,7 +786,6 @@
       delBtn: 'Delete',
       toastReset: 'Timer reset to today',
       toastResetAll: 'All timers reset',
-      toastCal: 'Calendar event created',
       calReminder: 'Time to renew activity in TickTo',
       push1DayTitle: 'TickTo: 1 day left!',
       push1DayBody: 'Expires tomorrow:',
@@ -1006,44 +991,14 @@
     if (!item) return;
     const due = getDueDateObj(item);
     const pad = (n) => String(n).padStart(2, '0');
-    const ymd = ${due.getFullYear()}${pad(due.getMonth() + 1)}${pad(due.getDate())};
+    const ymd = `${due.getFullYear()}${pad(due.getMonth() + 1)}${pad(due.getDate())}`;
     const nextDay = new Date(due.getTime() + 86400000);
-    const ymdEnd = ${nextDay.getFullYear()}${pad(nextDay.getMonth() + 1)}${pad(nextDay.getDate())};
-    const text = encodeURIComponent(TickTo: ${item.title});
+    const ymdEnd = `${nextDay.getFullYear()}${pad(nextDay.getMonth() + 1)}${pad(nextDay.getDate())}`;
+    const text = encodeURIComponent(`TickTo: ${item.title}`);
     const details = encodeURIComponent(item.note || t('calReminder'));
-    const url = 'https://google.com' + text + '&dates=' + ymd + '/' + ymdEnd + '&details=' + details;
+    const base = 'https://google.com';
+    const url = `${base}?action=TEMPLATE&text=${text}&dates=${ymd}/${ymdEnd}&details=${details}`;
     window.open(url, '_system');
-
-    const icsContent = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//TickTo//Activity Tracker//EN',
-      'BEGIN:VEVENT',
-      `UID:tickto-${item.id}-${ymd}@tickto.app`,
-      `DTSTAMP:${ymd}T090000Z`,
-      `DTSTART;VALUE=DATE:${ymd}`,
-      `DTEND;VALUE=DATE:${ymdEnd}`,
-      `SUMMARY:${summary}`,
-      `DESCRIPTION:${desc}`,
-      'BEGIN:VALARM',
-      'TRIGGER:-PT15H',
-      'ACTION:DISPLAY',
-      `DESCRIPTION:${summary}`,
-      'END:VALARM',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `TickTo-${item.id}.ics`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast(t('toastCal'));
   }
 
   function pluralUnit(n, unit) {
@@ -1060,11 +1015,7 @@
     const mod100 = abs % 100;
     const isOne = mod10 === 1 && mod100 !== 11;
     const isFew = [2, 3, 4].includes(mod10) && ![12, 13, 14].includes(mod100);
-    if (unit === 'months') {
-      if (isOne) return `${n} мес.`;
-      if (isFew) return `${n} мес.`;
-      return `${n} мес.`;
-    }
+    if (unit === 'months') return `${n} мес.`;
     if (unit === 'years') {
       if (isOne) return `${n} г.`;
       if (isFew) return `${n} г.`;
