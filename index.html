@@ -1006,11 +1006,13 @@
     if (!item) return;
     const due = getDueDateObj(item);
     const pad = (n) => String(n).padStart(2, '0');
-    const ymd = `${due.getFullYear()}${pad(due.getMonth() + 1)}${pad(due.getDate())}`;
+    const ymd = ${due.getFullYear()}${pad(due.getMonth() + 1)}${pad(due.getDate())};
     const nextDay = new Date(due.getTime() + 86400000);
-    const ymdEnd = `${nextDay.getFullYear()}${pad(nextDay.getMonth() + 1)}${pad(nextDay.getDate())}`;
-    const summary = `TickTo: ${item.title}`;
-    const desc = item.note || t('calReminder');
+    const ymdEnd = ${nextDay.getFullYear()}${pad(nextDay.getMonth() + 1)}${pad(nextDay.getDate())};
+    const text = encodeURIComponent(TickTo: ${item.title});
+    const details = encodeURIComponent(item.note || t('calReminder'));
+    const url = 'https://google.com' + text + '&dates=' + ymd + '/' + ymdEnd + '&details=' + details;
+    window.open(url, '_system');
 
     const icsContent = [
       'BEGIN:VCALENDAR',
