@@ -28,8 +28,12 @@ jobs:
           npx cap sync android
       - name: Add Notification Permissions & Icon
         run: |
-          MANIFEST="app_build/android/app/src/main/AndroidManifest.xml"
-          sed -i 's/<application/<uses-permission android:name="android.permission.POST_NOTIFICATIONS" \/>\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" \/>\n    <application/' "$MANIFEST"
+          python3 -c '
+          p = "app_build/android/app/src/main/AndroidManifest.xml"
+          with open(p, "r") as f: c = f.read()
+          perms = "<uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />\n    <uses-permission android:name=\"android.permission.SCHEDULE_EXACT_ALARM\" />\n    <application"
+          with open(p, "w") as f: f.write(c.replace("<application", perms, 1))
+          '
           for dir in app_build/android/app/src/main/res/mipmap-*; do
             cp icon-512.png "$dir/ic_launcher.png"
             cp icon-512.png "$dir/ic_launcher_round.png"
